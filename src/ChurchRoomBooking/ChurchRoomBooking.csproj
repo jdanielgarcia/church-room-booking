@@ -12,4 +12,8 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ChurchRoomBooking.Shared\ChurchRoomBooking.Shared.csproj" />
+  </ItemGroup>
+
 </Project>

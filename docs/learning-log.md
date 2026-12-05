@@ -3,7 +3,7 @@
 ## Current
 
 - **Phase:** 1 — Solution skeleton
-- **Step:** 1.1
+- **Step:** 1.4
 
 ## Concepts covered
 
@@ -14,6 +14,7 @@
 - Why `dotnet-ef` must match EF Core: the tool drives `Microsoft.EntityFrameworkCore.Design` inside the project.
 - `Program.cs`: top-level statements; services before `Build()`, middleware pipeline after.
 - Client and Server are two hosts with two DI containers; the browser can't use server services.
+- Solution (`.slnx`) = list of projects; `ProjectReference` = real dependency. Transitive references compile, but reference what you use directly.
 
 ## Weak spots to revisit
 
@@ -22,6 +23,8 @@
 - Tool versus design-time package split (Q3). Revisit in 2.3 when running the first migration.
 - Step 1.1: still credited `dotnet-ef` with choosing `net10.0`; it was `global.json` choosing SDK 10. **Second miss on this; ask again at the end of Phase 1.**
 - Step 1.1: services (`AddInteractiveWebAssemblyComponents`) versus endpoint setup (`AddInteractiveWebAssemblyRenderMode`, `AddAdditionalAssemblies`). Found the first, not the second.
+- Step 1.3: what may live in `Shared` ("any data manipulation" — too broad). Rule: everything in Shared is downloaded to the browser; no secrets, no EF Core, no trusted checks. Revisit in 2.5 when writing the first DTOs.
+- Step 1.3: called Shared "domain". It holds contracts (DTOs), not the domain; entities stay on the Server.
 
 ## Open questions
 

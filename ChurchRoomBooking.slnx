@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChurchRoomBooking.Client/ChurchRoomBooking.Client.csproj" />
+    <Project Path="src/ChurchRoomBooking.Shared/ChurchRoomBooking.Shared.csproj" />
+    <Project Path="src/ChurchRoomBooking/ChurchRoomBooking.csproj" />
+  </Folder>
+</Solution>
