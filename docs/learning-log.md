@@ -2,16 +2,26 @@
 
 ## Current
 
-- **Phase:** 0 — Environment
-- **Step:** 0.1
+- **Phase:** 1 — Solution skeleton
+- **Step:** 1.1
 
 ## Concepts covered
 
-(none yet)
+- `global.json` pins the SDK; without it `dotnet` uses the newest installed SDK.
+- `rollForward` values; `latestFeature` stays on major 10, `latestMajor` jumps to 11 (tried it, saw 11.0.100).
+- SDK versus runtime; version anatomy (major.minor.feature-band+patch).
+- Local tools: `dotnet-tools.json` manifest, `dotnet tool restore`.
+- Why `dotnet-ef` must match EF Core: the tool drives `Microsoft.EntityFrameworkCore.Design` inside the project.
+- `Program.cs`: top-level statements; services before `Build()`, middleware pipeline after.
+- Client and Server are two hosts with two DI containers; the browser can't use server services.
 
 ## Weak spots to revisit
 
-(none yet)
+- Mixed up behaviour with and without `global.json` (Phase 0 check Q1). Revisit in 1.1: look at `<TargetFramework>` in the generated csproj.
+- Thought `global.json` picks tools; it's `dotnet-tools.json` (Q2). Two files, two jobs.
+- Tool versus design-time package split (Q3). Revisit in 2.3 when running the first migration.
+- Step 1.1: still credited `dotnet-ef` with choosing `net10.0`; it was `global.json` choosing SDK 10. **Second miss on this; ask again at the end of Phase 1.**
+- Step 1.1: services (`AddInteractiveWebAssemblyComponents`) versus endpoint setup (`AddInteractiveWebAssemblyRenderMode`, `AddAdditionalAssemblies`). Found the first, not the second.
 
 ## Open questions
 
@@ -19,4 +29,4 @@
 
 ## Session notes
 
-- 2026-12-05: Plan written ([development-plan.md](development-plan.md)). Machine checked: SDKs 10.0.404 and 11.0.100, Podman 5.7.1 machine running. `dotnet ef` not found on PATH; the local tool manifest in step 0.4 fixes that.
+- 2026-12-05: Plan written ([development-plan.md](development-plan.md)). Phase 0 done, commit `8e26407`. Machine checked: SDKs 10.0.404 and 11.0.100, Podman 5.7.1 machine running. `dotnet ef` not found on PATH; the local tool manifest in step 0.4 fixes that.

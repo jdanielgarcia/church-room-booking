@@ -16,7 +16,7 @@ How to build the church room booking system in small, runnable steps. Design dec
 church-room-booking/
 ├── global.json
 ├── ChurchRoomBooking.slnx
-├── .config/dotnet-tools.json
+├── dotnet-tools.json               # local tools (dotnet-ef 10)
 ├── src/
 │   ├── ChurchRoomBooking/              # Server: ASP.NET Core host, Minimal API, static SSR pages
 │   │   └── Features/{Rooms,Bookings,Members}/
