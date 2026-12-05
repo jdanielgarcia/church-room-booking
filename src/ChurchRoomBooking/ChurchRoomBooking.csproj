@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ChurchRoomBooking.Shared\ChurchRoomBooking.Shared.csproj" />
+    <ProjectReference Include="..\ChurchRoomBooking.ServiceDefaults\ChurchRoomBooking.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

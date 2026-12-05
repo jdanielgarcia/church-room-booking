@@ -26,10 +26,14 @@
 - Step 1.3: what may live in `Shared` ("any data manipulation" — too broad). Rule: everything in Shared is downloaded to the browser; no secrets, no EF Core, no trusted checks. Revisit in 2.5 when writing the first DTOs.
 - Step 1.3: called Shared "domain". It holds contracts (DTOs), not the domain; entities stay on the Server.
 
+- Step 1.4: called `AddServiceDefaults()` after `Build()`. Compiles, but the service collection is read-only after `Build()`. Same rule as 1.1; third time this split has come up.
+
 ## Open questions
 
 (none yet)
 
 ## Session notes
+
+- Aspire is 17.0.1 here: `AddProject<Projects.X>` is obsolete; use `AddDotnetProject(name, path)`. No AppHost→project reference needed.
 
 - 2026-12-05: Plan written ([development-plan.md](development-plan.md)). Phase 0 done, commit `8e26407`. Machine checked: SDKs 10.0.404 and 11.0.100, Podman 5.7.1 machine running. `dotnet ef` not found on PATH; the local tool manifest in step 0.4 fixes that.
